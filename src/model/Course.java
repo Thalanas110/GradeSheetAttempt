@@ -29,25 +29,35 @@ public class Course {
     private void calculateGradePoints() {
         if (grade >= 99 && grade <= 100) {
             this.gradePoints = 1.0;
-        } else if (grade >= 96 && grade <= 98) {
+        } 
+        else if (grade >= 96 && grade <= 98) {
             this.gradePoints = 1.25;
-        } else if (grade >= 93 && grade <= 95) {
+        } 
+        else if (grade >= 93 && grade <= 95) {
             this.gradePoints = 1.5;
-        } else if (grade >= 90 && grade <= 92) {
+        } 
+        else if (grade >= 90 && grade <= 92) {
             this.gradePoints = 1.75;
-        } else if (grade >= 87 && grade <= 89) {
+        } 
+        else if (grade >= 87 && grade <= 89) {
             this.gradePoints = 2.0;
-        } else if (grade >= 84 && grade <= 86) {
+        } 
+        else if (grade >= 84 && grade <= 86) {
             this.gradePoints = 2.25;
-        } else if (grade >= 81 && grade <= 83) {
+        } 
+        else if (grade >= 81 && grade <= 83) {
             this.gradePoints = 2.5;
-        } else if (grade >= 78 && grade <= 80) {
+        } 
+        else if (grade >= 78 && grade <= 80) {
             this.gradePoints = 2.75;
-        } else if (grade >= 75 && grade <= 77) {
+        } 
+        else if (grade >= 75 && grade <= 77) {
             this.gradePoints = 3.0;
-        } else if (grade < 75 && grade >= 0) {
+        } 
+        else if (grade < 75 && grade >= 0) {
             this.gradePoints = 5.0;
-        } else {
+        } 
+        else {
             this.gradePoints = -1; // INC for invalid grades
         }
     }
@@ -58,11 +68,14 @@ public class Course {
     private void determineRemarks() {
         if (gradePoints == -1) {
             this.remarks = "INCOMPLETE";
-        } else if (gradePoints >= 1.0 && gradePoints <= 3.0) {
+        } 
+        else if (gradePoints >= 1.0 && gradePoints <= 3.0) {
             this.remarks = "PASSED";
-        } else if (gradePoints == 5.0) {
+        } 
+        else if (gradePoints == 5.0) {
             this.remarks = "FAILED";
-        } else {
+        } 
+        else {
             this.remarks = "INCOMPLETE";
         }
     }
