@@ -1,6 +1,6 @@
 # Tiring
 
-
+Here's the basis
 
 | Grade Points | Percentage | Remarks     |
 |-------------|------------|-------------|
@@ -16,69 +16,53 @@
 | 5.0         | 74 below   | FAILED      |
 | INC         | Invalid    | INCOMPLETE  |
 
+## INC (Incomplete) Grade Handling
+
+The system has comprehensive support for **INC (Incomplete)** grades:
+
+### How to Enter INC Grades
+- Type **"INC"** (case-insensitive) in the grade field
+- Invalid numeric entries (negative, >100) automatically become INC
+- Non-numeric text entries automatically become INC
+
+### INC Grade Behavior
+- **Display**: Shows "INC" in both grade and grade points columns
+- **GPA Calculation**: INC grades are **excluded** from GPA calculation
+- **Overall Status**: Any INC grade makes overall status "INCOMPLETE"
+- **Statistics**: INC courses are counted separately in course statistics
+- **Visual Indication**: INC grades appear with warning color coding
+
+### Examples of INC Assignment
+```
+✅ Valid Inputs:
+- "INC" → INC grade
+- "85" → 85% (2.25 grade points)
+- "92.5" → 92.5% (1.75 grade points)
+
+❌ Invalid Inputs (become INC):
+- "-10" → INC
+- "105" → INC  
+- "ABC" → INC
+- "" (empty) → INC
+```
+
 ## Project Structure
 
 ```
 src/
-├── GradingSystemApp.java     # Main application entry point
+├── GradingSystemApp.java    
 ├── model/
-│   ├── Course.java           # Course entity class
-│   └── Student.java          # Student entity class
+│   ├── Course.java           
+│   └── Student.java          
 ├── gui/
-│   └── GradingSystemGUI.java # Main GUI window
+│   └── GradingSystemGUI.java 
 └── utils/
-    ├── GradeUtils.java       # Grade validation and formatting utilities
-    └── UIUtils.java          # UI styling and component utilities
+    ├── GradeUtils.java       
+    └── UIUtils.java          
 ```
 
-## How to Run
-
-1. **Compile the application:**
-   ```bash
-   javac -d . src/*.java src/model/*.java src/gui/*.java src/utils/*.java
-   ```
-
-2. **Run the application:**
-   ```bash
-   java GradingSystemApp
-   ```
-
-## How to Use
-
-### Adding a Course
-1. Enter the course code (e.g., "CS101")
-2. Enter the course name (e.g., "Introduction to Computer Science")
-3. Enter the grade percentage (0-100)
-4. Click "Add Course"
-
-### Editing a Course
-1. Click on a course in the table to select it
-2. Modify the fields as needed
-3. Click "Update Course"
-
-### Deleting a Course
-1. Enter the course code to delete
-2. Click "Delete Course"
-3. Confirm the deletion
-
-### Features Overview
-- **Real-time GPA Calculation**: Automatically calculates and displays GPA
-- **Status Tracking**: Shows overall academic status (PASSED/FAILED/INCOMPLETE)
-- **Course Statistics**: Displays count of passed, failed, and incomplete courses
-- **Grade Point Conversion**: Automatic conversion using if-else-if structure
-- **Input Validation**: Prevents invalid data entry
-- **Beautiful Interface**: Modern, professional-looking GUI
-
-## Technical Details
-
-### Object-Oriented Design
-- **Course Class**: Encapsulates course data and grade calculations
-- **Student Class**: Manages collection of courses and student operations
-- **Utility Classes**: Separate concerns for grade calculations and UI styling
-- **GUI Class**: Handles user interface and user interactions
-
-### Grade Calculation Logic
-The application uses a comprehensive if-else-if structure to determine grade points:
+### if else
+if else moments
 
 ```java
 if (grade >= 99 && grade <= 100) {
@@ -91,31 +75,3 @@ if (grade >= 99 && grade <= 100) {
 // ... and so on
 ```
 
-### GUI Features
-- **Custom Styling**: Professional color scheme and typography
-- **Responsive Design**: Adapts to different window sizes
-- **Interactive Elements**: Hover effects and visual feedback
-- **Data Validation**: Real-time input validation with user-friendly messages
-- **Color-Coded Status**: Visual indicators for course status
-
-## Screenshots Description
-
-The application features:
-- **Header Section**: Displays student information, GPA, and overall status
-- **Course Form**: Left panel for adding/editing course information
-- **Courses Table**: Central table showing all enrolled courses with status colors
-- **Grading Scale**: Reference table showing the complete grading system
-- **Action Buttons**: Styled buttons for all CRUD operations
-
-## Requirements
-
-- Java 8 or higher
-- Swing GUI toolkit (included with Java)
-
-## Author
-
-Created as a demonstration of Java Swing GUI development with OOP principles.
-
-## License
-
-This project is for educational purposes.

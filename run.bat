@@ -1,6 +1,6 @@
 @echo off
 echo =================================
-echo Advanced Grading System Builder
+echo katakot matulog HAHAHAHAHA
 echo =================================
 echo.
 

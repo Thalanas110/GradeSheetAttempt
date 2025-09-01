@@ -111,8 +111,8 @@ public class Course {
     
     @Override
     public String toString() {
-        return String.format("%s - %s (%.2f%% - %s - %s)", 
-                courseCode, courseName, grade, getGradePointsDisplay(), remarks);
+        return String.format("%s - %s (%s - %s - %s)", 
+                courseCode, courseName, utils.GradeUtils.formatGrade(grade), getGradePointsDisplay(), remarks);
     }
     
     @Override

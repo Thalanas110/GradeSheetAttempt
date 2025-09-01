@@ -32,7 +32,7 @@ public class GradingSystemGUI extends JFrame {
     }
     
     private void initializeGUI() {
-        setTitle("Advanced Grading System");
+        setTitle("Jennylyn Rea Alvez | BSCS 2-A");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UIUtils.BACKGROUND_COLOR);
@@ -53,11 +53,12 @@ public class GradingSystemGUI extends JFrame {
         headerPanel.setBackground(UIUtils.PRIMARY_COLOR);
         headerPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
         
-        JLabel titleLabel = new JLabel("Advanced Grading System");
+        JLabel titleLabel = new JLabel("If-Else Grading System with GUI");
         titleLabel.setFont(UIUtils.TITLE_FONT);
         titleLabel.setForeground(Color.WHITE);
         
-        JLabel subtitleLabel = new JLabel("Manage courses, grades, and academic performance");
+        JLabel subtitleLabel = new JLabel("Submitted to: Ms. Christin Saint\r\n" + //
+                        " ");
         subtitleLabel.setFont(UIUtils.BODY_FONT);
         subtitleLabel.setForeground(Color.WHITE);
         
@@ -149,7 +150,7 @@ public class GradingSystemGUI extends JFrame {
         
         // Grade
         gbc.gridy = 4;
-        fieldsPanel.add(UIUtils.createStyledLabel("Grade (%):", UIUtils.BODY_FONT), gbc);
+        fieldsPanel.add(UIUtils.createStyledLabel("Grade (% or 'INC'):", UIUtils.BODY_FONT), gbc);
         gbc.gridy = 5;
         gradeField = UIUtils.createStyledTextField();
         gradeField.setPreferredSize(new Dimension(0, 35));
@@ -333,7 +334,7 @@ public class GradingSystemGUI extends JFrame {
         footerPanel.setBackground(UIUtils.LIGHT_GRAY);
         footerPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
         
-        JLabel footerLabel = new JLabel("Advanced Grading System © 2025 - Java Swing Application");
+        JLabel footerLabel = new JLabel("If Else with GUI application");
         footerLabel.setFont(UIUtils.BODY_FONT);
         footerLabel.setForeground(Color.WHITE);
         
@@ -343,88 +344,78 @@ public class GradingSystemGUI extends JFrame {
     
     // Event handlers
     private void addCourse() {
-        try {
-            String courseCode = courseCodeField.getText().trim().toUpperCase();
-            String courseName = courseNameField.getText().trim();
-            String gradeText = gradeField.getText().trim();
-            
-            if (!GradeUtils.isValidCourseCode(courseCode)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid course code (at least 2 characters).", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            if (!GradeUtils.isValidCourseName(courseName)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid course name (at least 3 characters).", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            double grade = Double.parseDouble(gradeText);
-            if (!GradeUtils.isValidGrade(grade)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid grade (0-100).", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            if (student.findCourse(courseCode) != null) {
-                UIUtils.showStyledMessage(this, "A course with this code already exists.", 
-                    "Duplicate Course", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            Course course = new Course(courseCode, courseName, grade);
-            student.addCourse(course);
-            updateDisplay();
-            clearFields();
-            
-            UIUtils.showStyledMessage(this, "Course added successfully!", 
-                "Success", JOptionPane.INFORMATION_MESSAGE);
-            
-        } catch (NumberFormatException e) {
-            UIUtils.showStyledMessage(this, "Please enter a valid numeric grade.", 
-                "Invalid Input", JOptionPane.ERROR_MESSAGE);
+        String courseCode = courseCodeField.getText().trim().toUpperCase();
+        String courseName = courseNameField.getText().trim();
+        String gradeText = gradeField.getText().trim();
+        
+        if (!GradeUtils.isValidCourseCode(courseCode)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid course code (at least 2 characters).", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
         }
+        
+        if (!GradeUtils.isValidCourseName(courseName)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid course name (at least 3 characters).", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (!GradeUtils.isValidGradeString(gradeText)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid grade (0-100 or 'INC').", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        double grade = GradeUtils.parseGrade(gradeText);
+        
+        if (student.findCourse(courseCode) != null) {
+            UIUtils.showStyledMessage(this, "A course with this code already exists.", 
+                "Duplicate Course", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        Course course = new Course(courseCode, courseName, grade);
+        student.addCourse(course);
+        updateDisplay();
+        clearFields();
+        
+        UIUtils.showStyledMessage(this, "Course added successfully!", 
+            "Success", JOptionPane.INFORMATION_MESSAGE);
     }
     
     private void updateCourse() {
-        try {
-            String courseCode = courseCodeField.getText().trim().toUpperCase();
-            String courseName = courseNameField.getText().trim();
-            String gradeText = gradeField.getText().trim();
-            
-            if (!GradeUtils.isValidCourseCode(courseCode)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid course code.", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            if (!GradeUtils.isValidCourseName(courseName)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid course name.", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            double grade = Double.parseDouble(gradeText);
-            if (!GradeUtils.isValidGrade(grade)) {
-                UIUtils.showStyledMessage(this, "Please enter a valid grade (0-100).", 
-                    "Invalid Input", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            if (student.updateCourse(courseCode, courseName, grade)) {
-                updateDisplay();
-                clearFields();
-                UIUtils.showStyledMessage(this, "Course updated successfully!", 
-                    "Success", JOptionPane.INFORMATION_MESSAGE);
-            } else {
-                UIUtils.showStyledMessage(this, "Course not found. Please check the course code.", 
-                    "Course Not Found", JOptionPane.WARNING_MESSAGE);
-            }
-            
-        } catch (NumberFormatException e) {
-            UIUtils.showStyledMessage(this, "Please enter a valid numeric grade.", 
-                "Invalid Input", JOptionPane.ERROR_MESSAGE);
+        String courseCode = courseCodeField.getText().trim().toUpperCase();
+        String courseName = courseNameField.getText().trim();
+        String gradeText = gradeField.getText().trim();
+        
+        if (!GradeUtils.isValidCourseCode(courseCode)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid course code.", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (!GradeUtils.isValidCourseName(courseName)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid course name.", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        if (!GradeUtils.isValidGradeString(gradeText)) {
+            UIUtils.showStyledMessage(this, "Please enter a valid grade (0-100 or 'INC').", 
+                "Invalid Input", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        double grade = GradeUtils.parseGrade(gradeText);
+        
+        if (student.updateCourse(courseCode, courseName, grade)) {
+            updateDisplay();
+            clearFields();
+            UIUtils.showStyledMessage(this, "Course updated successfully!", 
+                "Success", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            UIUtils.showStyledMessage(this, "Course not found. Please check the course code.", 
+                "Course Not Found", JOptionPane.WARNING_MESSAGE);
         }
     }
     
@@ -465,8 +456,16 @@ public class GradingSystemGUI extends JFrame {
         if (selectedRow >= 0) {
             courseCodeField.setText((String) tableModel.getValueAt(selectedRow, 0));
             courseNameField.setText((String) tableModel.getValueAt(selectedRow, 1));
-            String gradeStr = (String) tableModel.getValueAt(selectedRow, 2);
-            gradeField.setText(gradeStr.replace("%", ""));
+            String gradePointsStr = (String) tableModel.getValueAt(selectedRow, 3);
+            
+            // If grade points is "INC", show "INC" in grade field
+            if ("INC".equals(gradePointsStr)) {
+                gradeField.setText("INC");
+            } else {
+                // Otherwise show the percentage without % symbol
+                String gradeStr = (String) tableModel.getValueAt(selectedRow, 2);
+                gradeField.setText(gradeStr.replace("%", ""));
+            }
         }
     }
     

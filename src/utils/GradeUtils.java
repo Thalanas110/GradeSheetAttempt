@@ -13,6 +13,57 @@ public class GradeUtils {
     }
     
     /**
+     * Validate if a grade string is valid (number 0-100 or "INC")
+     */
+    public static boolean isValidGradeString(String gradeStr) {
+        if (gradeStr == null || gradeStr.trim().isEmpty()) {
+            return false;
+        }
+        
+        String trimmed = gradeStr.trim().toUpperCase();
+        
+        // Check if it's "INC"
+        if (trimmed.equals("INC")) {
+            return true;
+        }
+        
+        // Check if it's a valid number
+        try {
+            double grade = Double.parseDouble(trimmed);
+            return grade >= 0 && grade <= 100;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+    
+    /**
+     * Parse grade string to double value (-1 for INC)
+     */
+    public static double parseGrade(String gradeStr) {
+        if (gradeStr == null || gradeStr.trim().isEmpty()) {
+            return -1;
+        }
+        
+        String trimmed = gradeStr.trim().toUpperCase();
+        
+        // Return -1 for INC to trigger incomplete status
+        if (trimmed.equals("INC")) {
+            return -1;
+        }
+        
+        try {
+            double grade = Double.parseDouble(trimmed);
+            if (grade >= 0 && grade <= 100) {
+                return grade;
+            } else {
+                return -1; // Invalid numeric range becomes INC
+            }
+        } catch (NumberFormatException e) {
+            return -1; // Invalid format becomes INC
+        }
+    }
+    
+    /**
      * Validate if a course code is valid (not empty and follows pattern)
      */
     public static boolean isValidCourseCode(String courseCode) {
@@ -55,6 +106,9 @@ public class GradeUtils {
      * Format grade for display
      */
     public static String formatGrade(double grade) {
+        if (grade == -1) {
+            return "INC";
+        }
         return String.format("%.2f%%", grade);
     }
     
