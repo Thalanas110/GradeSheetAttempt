@@ -22,8 +22,6 @@ The system has comprehensive support for **INC (Incomplete)** grades:
 
 ### How to Enter INC Grades
 - Type **"INC"** (case-insensitive) in the grade field
-- Invalid numeric entries (negative, >100) automatically become INC
-- Non-numeric text entries automatically become INC
 
 ### INC Grade Behavior
 - **Display**: Shows "INC" in both grade and grade points columns
