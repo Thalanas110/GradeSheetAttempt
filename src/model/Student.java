@@ -85,11 +85,14 @@ public class Student {
         
         if (hasIncomplete) {
             return "INCOMPLETE";
-        } else if (hasFailed) {
+        } 
+        else if (hasFailed) {
             return "FAILED";
-        } else if (gpa >= 1.0 && gpa <= 3.0) {
+        } 
+        else if (gpa >= 1.0 && gpa <= 3.0) {
             return "PASSED";
-        } else {
+        } 
+        else {
             return "FAILED";
         }
     }

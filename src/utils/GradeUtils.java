@@ -86,13 +86,13 @@ public class GradeUtils {
         if (gradePoints == -1) {
             return "Incomplete";
         } else if (gradePoints >= 1.0 && gradePoints <= 1.25) {
-            return "Excellent";
+            return "Passed";
         } else if (gradePoints >= 1.5 && gradePoints <= 1.75) {
-            return "Very Good";
+            return "Passed";
         } else if (gradePoints >= 2.0 && gradePoints <= 2.25) {
-            return "Good";
+            return "Passed";
         } else if (gradePoints >= 2.5 && gradePoints <= 2.75) {
-            return "Satisfactory";
+            return "Passed";
         } else if (gradePoints == 3.0) {
             return "Passed";
         } else if (gradePoints == 5.0) {
