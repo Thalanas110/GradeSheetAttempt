@@ -1,4 +1,6 @@
 # Tiring
+I borrowed this github as I haven't made mine yet
+- yours truly
 
 Here's the basis
 
